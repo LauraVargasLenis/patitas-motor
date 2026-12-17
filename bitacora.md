@@ -8,3 +8,7 @@ Diseño: cabeza → Vacunación → Control → Limpieza → null. Si cabeza.sig
 
 Diseño (C=cabeza, F=cola): vacío C=F=null → C=F=A; un nodo al final A→B (F=B); un nodo al inicio B→A (C=B); varios al final A→B→C (F=C); varios al inicio C→A→B (C=C). Ambas inserciones, estaVacia y obtenerTamanio O(1); recorrer y aArreglo O(n), este último usa O(n) memoria.
 
+## MiniReto 3
+
+Eliminar cabeza: A→B→C pasa a B→C; intermedio: A→B→C pasa a A→C; cola: A→B→C pasa a A→B→null. Si solo existe A, cabeza y cola quedan null. Buscar, insertar después y eliminar O(n) tiempo y O(1) espacio; eliminar cola requiere encontrar el anterior porque no hay enlace hacia atrás.
+
