@@ -1,5 +1,5 @@
 # Patitas Motor
 
-Motor de gestión clínica veterinaria desarrollado con JavaScript y Node.js para RIWI.
+Motor de gestión veterinaria con Node.js y JavaScript.
 
-Proyecto de práctica de estructuras de datos.
+Ejecutar `node pruebas/nodos.js`.
