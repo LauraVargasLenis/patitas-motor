@@ -163,3 +163,22 @@ Si se descuenta en cada retorno recursivo, Esterilización devuelve 567.000 y Li
 
 Prueba ejecutada: cinco servicios de 80.000 a 150.000 (domicilio, Dermatología, Cardiología, Con anestesia, Triple felina), precio 702.000, ruta de Gata completa, Peluquería inexistente, categoría vacía y retorno temprano.
 Búsqueda, suma y rango: O(c+s) tiempo peor caso, O(h) pila auxiliar, más O(k) resultados de rango. Ruta con copias de prefijos: O(c+s+h²) peor caso, O(h) pila y ruta final O(h).
+
+## MiniReto 11 — El historial, de forma recursiva
+
+Cada llamada reduce el problema al nodo siguiente hasta llegar a null. Para imprimir al revés, la impresión ocurre después de la llamada recursiva: cuando se alcanza null, el último nodo pendiente imprime primero.
+
+```text
+visitar(A) → visitar(B) → visitar(C) → visitar(null)
+              ← imprime B ← imprime C ← retorna
+imprime A   (salida: C, B, A)
+```
+
+| Operación | Iterativa tiempo / memoria | Recursiva tiempo / memoria | Versión oficial |
+|---|---|---|---|
+| Tamaño | O(1) / O(1), contador | O(n) / O(n) | obtenerTamanio, evita recorrer |
+| Costo | O(n) / O(1) | O(n) / O(n) | costoTotal, sin riesgo de pila |
+| Buscar | O(n) / O(1) peor caso | O(n) / O(n) peor caso | buscar, sin riesgo de pila |
+| Imprimir al revés | O(n) / O(n), arreglo | O(n) / O(n), llamadas | imprimirAlRevesIterativo para listas grandes; recursiva para demostrar el concepto |
+
+En Node.js v24.24.0, la lista generada con 100.000 nodos produjo el resultado real `RangeError: Maximum call stack size exceeded` en tamanioRecursivo. Cada llamada conserva información en la pila de ejecución, cuyo límite depende del entorno. El contador devolvió 100.000 y el costo iterativo 100.000. Las versiones iterativa y recursiva coincidieron para Lola, Toby y Mía, incluyendo búsquedas inexistentes, orden inverso y lista vacía.

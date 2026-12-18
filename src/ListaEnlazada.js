@@ -70,6 +70,45 @@ class ListaEnlazada {
         this.recorrer(dato => datos.push(dato));
         return datos;
     }
+    costoTotal() {
+        let total = 0;
+        this.recorrer(dato => total += dato.costo);
+        return total;
+    }
+    tamanioRecursivo() {
+        function contar(nodo) {
+            if (nodo === null) return 0;
+            return 1 + contar(nodo.siguiente);
+        }
+        return contar(this.cabeza);
+    }
+    costoTotalRecursivo() {
+        function sumar(nodo) {
+            if (nodo === null) return 0;
+            return nodo.dato.costo + sumar(nodo.siguiente);
+        }
+        return sumar(this.cabeza);
+    }
+    buscarRecursivo(condicion) {
+        function buscarNodo(nodo) {
+            if (nodo === null) return null;
+            if (condicion(nodo.dato)) return nodo.dato;
+            return buscarNodo(nodo.siguiente);
+        }
+        return buscarNodo(this.cabeza);
+    }
+    imprimirAlReves(imprimir = console.log) {
+        function visitar(nodo) {
+            if (nodo === null) return;
+            visitar(nodo.siguiente);
+            imprimir(nodo.dato);
+        }
+        visitar(this.cabeza);
+    }
+    imprimirAlRevesIterativo(imprimir = console.log) {
+        const datos = this.aArreglo();
+        for (let i = datos.length - 1; i >= 0; i--) imprimir(datos[i]);
+    }
     estaVacia() { return this.tamanio === 0; }
     obtenerTamanio() { return this.tamanio; }
 }
