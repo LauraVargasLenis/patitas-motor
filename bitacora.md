@@ -182,3 +182,26 @@ imprime A   (salida: C, B, A)
 | Imprimir al revés | O(n) / O(n), arreglo | O(n) / O(n), llamadas | imprimirAlRevesIterativo para listas grandes; recursiva para demostrar el concepto |
 
 En Node.js v24.24.0, la lista generada con 100.000 nodos produjo el resultado real `RangeError: Maximum call stack size exceeded` en tamanioRecursivo. Cada llamada conserva información en la pila de ejecución, cuyo límite depende del entorno. El contador devolvió 100.000 y el costo iterativo 100.000. Las versiones iterativa y recursiva coincidieron para Lola, Toby y Mía, incluyendo búsquedas inexistentes, orden inverso y lista vacía.
+
+## MiniReto 12 — Patitas v1.0: lanzamiento
+
+Se reorganizaron los módulos en estructuras y dominio, ajustando las importaciones. La demo de cinco secciones integra catálogo, recepción, editor e historiales. Se conservan los scripts independientes y las pruebas previas. README explica comandos, módulos y complejidades.
+
+| MiniReto | Construcción | Elección de estructura y motivo |
+|---|---|---|
+| 1 | Recorrido de nodos | Nodo: encadena atenciones |
+| 2 | Lista enlazada | Cabeza y cola: insertar en extremos en O(1) |
+| 3 | Correcciones | Lista: cambios por referencia y búsqueda secuencial |
+| 4 | Registro v0.1 | Map + listas: localizar historial por mascota |
+| 5 | Sala de espera | Cola FIFO: respetar llegadas |
+| 6 | Urgencias | Dos colas: priorizar sin alterar orden interno |
+| 7 | Deshacer/rehacer | Dos pilas LIFO: revertir las acciones más recientes |
+| 8 | Recepción completa | Composición de colas, listas y pilas |
+| 9 | Catálogo | Árbol de objetos: jerarquías de profundidad variable |
+| 10 | Rutas y paquetes | Recursión DFS: rutas y combinación de ramas |
+| 11 | Historial recursivo | Pila de llamadas: evidenciar costos; iteración oficial para listas largas |
+| 12 | Lanzamiento | Módulos y pruebas: integrar sin duplicar estructuras |
+
+El motor es una simulación académica de consola, no un sistema clínico de producción, y no persiste datos al cerrar.
+
+Pruebas de lanzamiento ejecutadas con Node.js v24.24.0: 20 grupos OK, incluyendo regresión de los 11 scripts anteriores y ejecución de las cinco secciones de demo.

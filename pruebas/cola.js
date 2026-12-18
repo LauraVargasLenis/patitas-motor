@@ -1,4 +1,4 @@
-const Cola = require("../src/Cola");
+const Cola = require("../src/estructuras/Cola");
 const assert = require("node:assert/strict");
 const cola = new Cola();
 const turnos = ["Lola","Toby","Mía","Max","Luna"].map((mascota,i) => ({mascota,tutor:"Tutor "+i,horaLlegada:480+i,motivo:"Consulta"}));

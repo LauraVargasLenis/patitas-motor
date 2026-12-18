@@ -1,4 +1,4 @@
-const Cola = require('./Cola');
+const Cola = require('../estructuras/Cola');
 class Recepcion {
     constructor() { this.urgencias = new Cola(); this.generales = new Cola(); }
     registrarLlegada(turno) { (turno.tipo === 'Urgencia' ? this.urgencias : this.generales).encolar(turno); }

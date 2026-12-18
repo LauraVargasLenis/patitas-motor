@@ -1,6 +1,6 @@
 const assert = require("node:assert/strict");
 const {simularManana, llegadas} = require("../src/simulacion");
-const Recepcion = require("../src/Recepcion");
+const Recepcion = require("../src/dominio/Recepcion");
 const mensajes = [];
 const {reporte, editor} = simularManana(llegadas, undefined, m => mensajes.push(m));
 assert.equal(reporte.length, 7);

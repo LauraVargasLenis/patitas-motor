@@ -1,0 +1,31 @@
+const {catalogo, listarCatalogo, contarServicios, rutaDeServicio, buscarServicio, precioPaquete} = require("./src/dominio/catalogo");
+const {cargarRegistro, mostrarReporte} = require("./src/reporte");
+const {simularManana, hora, promedio} = require("./src/simulacion");
+const Editor = require("./src/dominio/Editor");
+const Recepcion = require("./src/dominio/Recepcion");
+function demo() {
+    console.log("\n1. CATÁLOGO DE SERVICIOS");
+    listarCatalogo(catalogo);
+    console.log("Total:", contarServicios(catalogo));
+    console.log("\n2. SIMULACIÓN DE LA MAÑANA CON URGENCIAS");
+    const editor = new Editor(cargarRegistro());
+    const mensajes = [];
+    const {reporte} = simularManana(undefined, editor, m => mensajes.push(m));
+    console.table(reporte.map(t => ({mascota:t.mascota, tipo:t.tipo, llegada:hora(t.hora), inicio:hora(t.inicio), espera:t.espera})));
+    console.log("Promedio urgencias:", promedio(reporte,"Urgencia"), "min; generales:", promedio(reporte,"General"), "min");
+    new Recepcion().llamarSiguiente();
+    console.log("\n3. CORRECCIÓN CON DESHACER Y REHACER");
+    for (const mensaje of mensajes) console.log(mensaje);
+    console.log("Deshacer última atención:", editor.deshacer());
+    console.log("Rehacer última atención:", editor.rehacer());
+    console.log("\n4. HISTORIALES FINALES");
+    mostrarReporte(editor.registro);
+    console.log("\n5. BÚSQUEDA, RUTA Y PRECIO DE PAQUETE");
+    console.log("Gata:", buscarServicio(catalogo,"Gata"));
+    console.log("Ruta:", rutaDeServicio(catalogo,"Gata").join(" > "));
+    console.log("Paquete de Cirugías:", precioPaquete(catalogo.subcategorias[1]));
+    console.log("Peluquería:", buscarServicio(catalogo,"Peluquería"));
+    return {editor,reporte};
+}
+if (require.main === module) demo();
+module.exports = demo;

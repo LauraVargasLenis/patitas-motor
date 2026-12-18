@@ -1,5 +1,5 @@
-const Recepcion = require('./Recepcion');
-const Editor = require('./Editor');
+const Recepcion = require('./dominio/Recepcion');
+const Editor = require('./dominio/Editor');
 const llegadas = [[480,'Toby','General','Control de vacunas'],[485,'Max','General','Revisión de piel'],[490,'Luna','Urgencia','Intoxicación'],[500,'Simón','General','Corte de uñas'],[505,'Kira','Urgencia','Herida en pata'],[520,'Nala','General','Desparasitación'],[540,'Rocky','Urgencia','Dificultad para respirar']].map(([hora,mascota,tipo,motivo]) => ({hora,mascota,tipo,motivo}));
 function simular(datos = llegadas, alAtender = () => {}) {
     const recepcion = new Recepcion();

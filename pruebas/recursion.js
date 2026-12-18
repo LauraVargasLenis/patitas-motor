@@ -1,5 +1,5 @@
 const assert = require("node:assert/strict");
-const Lista = require("../src/ListaEnlazada");
+const Lista = require("../src/estructuras/ListaEnlazada");
 const {cargarRegistro} = require("../src/reporte");
 const registro = cargarRegistro();
 for (const nombre of ["Lola","Toby","Mía"]) {

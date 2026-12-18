@@ -1,4 +1,4 @@
-const Lista = require("../src/ListaEnlazada");
+const Lista = require("../src/estructuras/ListaEnlazada");
 const assert = require("node:assert/strict");
 const l = new Lista();
 function verificar(datos) {

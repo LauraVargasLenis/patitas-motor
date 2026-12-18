@@ -1,4 +1,4 @@
-const Lista = require("../src/ListaEnlazada");
+const Lista = require("../src/estructuras/ListaEnlazada");
 const assert = require("node:assert/strict");
 for (const metodo of ["agregarAlInicio", "agregarAlFinal"]) {
     const lista = new Lista();

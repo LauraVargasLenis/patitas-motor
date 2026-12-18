@@ -1,6 +1,6 @@
 const assert = require("node:assert/strict");
-const Pila = require("../src/Pila");
-const Editor = require("../src/Editor");
+const Pila = require("../src/estructuras/Pila");
+const Editor = require("../src/dominio/Editor");
 const pila = new Pila();
 assert.equal(pila.desapilar(), null);
 assert.equal(pila.verTope(), null);
