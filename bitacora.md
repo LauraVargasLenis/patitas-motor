@@ -56,3 +56,26 @@ Al retirar todos: frente = final = null
 
 La cola cambia referencias sin desplazar datos. El arreglo puede desplazar sus elementos al retirar el primero. La prueba imprime el orden de cinco turnos y mide ambos métodos con 100.000 inserciones y extracciones mediante console.time. Los tiempos dependen del entorno; no se registran cifras sin ejecutar la prueba.
 
+## MiniReto 6 — Urgencias primero
+
+Dos colas FIFO independientes. Al quedar libre el consultorio se registran todas las llegadas hasta ese instante, incluidas las simultáneas, y se atiende primero una urgencia. No se interrumpe una consulta en curso. Cada atención dura 20 minutos. Los datos de entrada están ordenados cronológicamente.
+
+```text
+Llegada → urgencia? → sí → Cola urgencias ─┐
+                   → no → Cola generales ─┴→ Consultorio
+                           prioridad: urgencias
+```
+
+Traza manual:
+
+| Mascota | Llegada | Inicio | Espera (min) |
+|---|---|---|---:|
+| Toby | 08:00 | 08:00 | 0 |
+| Luna | 08:10 | 08:20 | 10 |
+| Kira | 08:25 | 08:40 | 15 |
+| Rocky | 09:00 | 09:00 | 0 |
+| Max | 08:05 | 09:20 | 75 |
+| Simón | 08:20 | 09:40 | 80 |
+| Nala | 08:40 | 10:00 | 80 |
+
+Urgencias: (10+15+0)/3 = 8,33 min. Generales: (0+75+80+80)/4 = 58,75 min. El reporte coincide con la traza manual. Registrar y llamar cuestan O(1); la simulación O(n) tiempo y O(n) espacio. Prueba local con Node.js v22.16.0 y copia equivalente de Nodo y Cola: cinco aserciones correctas (orden, esperas, ambos promedios y entrada vacía). Ejecutar node pruebas/recepcion.js y node src/simulacion.js.
