@@ -1,5 +1,5 @@
-# Patitas Motor
+# Patitas Motor v0.1
 
-Motor de gestión veterinaria con Node.js y JavaScript.
+Motor veterinario en JavaScript (Node.js). Nodo, ListaEnlazada y RegistroClinico administran historiales.
 
-Ejecutar `node pruebas/nodos.js`.
+Ejecutar `node src/reporte.js`. Pruebas: `node pruebas/nodos.js`, `node pruebas/lista.js`, `node pruebas/correcciones.js`, `node pruebas/registro.js`.
