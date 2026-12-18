@@ -131,3 +131,21 @@ El orden y las esperas son los del MiniReto 6; existen siete historiales de una 
 | Editor | LIFO | Correcciones | Agregar O(1) promedio; quitar/restaurar posición O(n) |
 
 Pruebas de integración y recepción ejecutadas correctamente; llamar con ambas colas vacías devuelve null e imprime un aviso.
+
+## MiniReto 9 — Catálogo anidado
+
+Diseño previo a la implementación:
+- contarServicios: base: sin subcategorías, cantidad de servicios propios; reducción: cada subcategoría; combinación: sumar sus cantidades.
+- listarCatalogo: base: imprimir categoría y servicios propios; reducción: cada hija con nivel + 1; combinación: impresión en preorden, con sangría.
+- profundidad: base: hoja de profundidad 1; reducción: calcular la profundidad de cada hija; combinación: 1 + máximo.
+
+Traza de contarServicios(Cirugías):
+```text
+Cirugías (0)
+  Esterilización (2) → retorna 2
+  Limpieza dental (1) → retorna 1
+retorna 0 + 2 + 1 = 3
+```
+El catálogo original tiene 9 servicios y 3 niveles, contando la raíz. Con Oftalmología (precio de ejemplo $100.000) tiene 10 servicios y 4 niveles. Se conserva el original para las pruebas del reto 10 y se crea una copia ampliada para demostrar la extensión sin cambios de algoritmo.
+
+Prueba ejecutada: 9/3 y 10/4 (servicios/niveles), categoría vacía y sangría correcta. Las funciones recorren categorías y servicios sin profundidad fija. Contar y profundidad O(c) tiempo, listar O(c+s) visitas (más el texto de salida), todas con O(h) espacio de pila, donde c son categorías, s servicios y h profundidad.
