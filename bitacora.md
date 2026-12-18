@@ -106,3 +106,28 @@ Traza (tope a la izquierda; + agrega, - elimina):
 | rehacer | A B C | +C +B +A | vacío |
 
 Pila: apilar, desapilar, verTope, estaVacia y tamanio O(1). Editor: agregar O(1) promedio, eliminar y restaurar posición O(n) peor caso. Las pilas ocupan O(a) para a acciones. Se ejecutó node pruebas/editor.js y pasó la secuencia completa, la restauración intermedia y casos vacíos.
+
+## MiniReto 8 — Patitas v0.2
+
+```text
+Llegadas → Recepcion (dos colas) → consulta → Editor → RegistroClinico → ListaEnlazada
+                                              ↕
+                                         dos pilas LIFO
+```
+
+La primera consulta se registra inicialmente en Max cuando corresponde a Toby.
+Deshacer la retira y una acción nueva la registra en Toby; luego se registran las restantes.
+La agenda no informa costos ni profesionales, por lo que los datos simulados usan costo 0 y veterinario sin asignar, no como tarifas reales.
+El orden y las esperas son los del MiniReto 6; existen siete historiales de una atención cada uno.
+
+| Estructura | Principio | Uso | Complejidades principales |
+|---|---|---|---|
+| Nodo | Secuencial | Enlaces | Acceder/enlazar O(1) |
+| ListaEnlazada | Secuencial | Historial | Insertar inicio/final O(1); buscar, eliminar, recorrer O(n) |
+| Cola | FIFO | Llegadas | Encolar, desencolar, verFrente, tamaño O(1) |
+| Pila | LIFO | Deshacer y rehacer | Todas las operaciones O(1) |
+| RegistroClinico (Map y listas) | Clave + secuencial | Historial por mascota | Obtener y agregar O(1) promedio |
+| Recepcion | FIFO por prioridad | Atención | Registrar y llamar O(1) |
+| Editor | LIFO | Correcciones | Agregar O(1) promedio; quitar/restaurar posición O(n) |
+
+Pruebas de integración y recepción ejecutadas correctamente; llamar con ambas colas vacías devuelve null e imprime un aviso.
