@@ -149,3 +149,17 @@ retorna 0 + 2 + 1 = 3
 El catálogo original tiene 9 servicios y 3 niveles, contando la raíz. Con Oftalmología (precio de ejemplo $100.000) tiene 10 servicios y 4 niveles. Se conserva el original para las pruebas del reto 10 y se crea una copia ampliada para demostrar la extensión sin cambios de algoritmo.
 
 Prueba ejecutada: 9/3 y 10/4 (servicios/niveles), categoría vacía y sangría correcta. Las funciones recorren categorías y servicios sin profundidad fija. Contar y profundidad O(c) tiempo, listar O(c+s) visitas (más el texto de salida), todas con O(h) espacio de pila, donde c son categorías, s servicios y h profundidad.
+
+## MiniReto 10 — Rutas y paquetes
+
+La búsqueda DFS revisa servicios propios antes de las hijas y retorna inmediatamente al encontrar el nombre; si no existe vuelve null. La ruta antepone la categoría actual al resultado de la hija. Los rangos incluyen ambos extremos y acumulan resultados.
+
+```text
+Patitas → Cirugías → Esterilización → Gata ($280.000)
+```
+
+Precio correcto de Cirugías: 280.000 + 350.000 + 150.000 = 780.000; 780.000 × 0,9 = 702.000.
+Si se descuenta en cada retorno recursivo, Esterilización devuelve 567.000 y Limpieza dental 135.000; Cirugías vuelve a descontar: (567.000 + 135.000) × 0,9 = 631.800. Se descontarían erróneamente 70.200 adicionales. Por eso sumaPrecios no descuenta y precioPaquete aplica 0,9 una sola vez.
+
+Prueba ejecutada: cinco servicios de 80.000 a 150.000 (domicilio, Dermatología, Cardiología, Con anestesia, Triple felina), precio 702.000, ruta de Gata completa, Peluquería inexistente, categoría vacía y retorno temprano.
+Búsqueda, suma y rango: O(c+s) tiempo peor caso, O(h) pila auxiliar, más O(k) resultados de rango. Ruta con copias de prefijos: O(c+s+h²) peor caso, O(h) pila y ruta final O(h).

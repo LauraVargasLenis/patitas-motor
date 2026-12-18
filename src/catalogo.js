@@ -49,10 +49,47 @@ function catalogoAmpliado() {
     });
     return copia;
 }
+function buscarServicio(categoria, nombre) {
+    for (const servicio of categoria.servicios)
+        if (servicio.nombre === nombre) return servicio;
+    for (const hija of categoria.subcategorias) {
+        const encontrado = buscarServicio(hija, nombre);
+        if (encontrado !== null) return encontrado;
+    }
+    return null;
+}
+function rutaDeServicio(categoria, nombre) {
+    for (const servicio of categoria.servicios)
+        if (servicio.nombre === nombre) return [categoria.nombre, servicio.nombre];
+    for (const hija of categoria.subcategorias) {
+        const ruta = rutaDeServicio(hija, nombre);
+        if (ruta !== null) return [categoria.nombre, ...ruta];
+    }
+    return null;
+}
+function sumaPrecios(categoria) {
+    let total = 0;
+    for (const servicio of categoria.servicios) total += servicio.precio;
+    for (const hija of categoria.subcategorias) total += sumaPrecios(hija);
+    return total;
+}
+function precioPaquete(categoria) {
+    return sumaPrecios(categoria) * 0.9;
+}
+function serviciosEnRango(categoria, min, max) {
+    const resultados = [];
+    function recorrer(actual) {
+        for (const servicio of actual.servicios)
+            if (servicio.precio >= min && servicio.precio <= max) resultados.push(servicio);
+        for (const hija of actual.subcategorias) recorrer(hija);
+    }
+    recorrer(categoria);
+    return resultados;
+}
 if (require.main === module) {
     for (const c of [catalogo, catalogoAmpliado()]) {
         listarCatalogo(c);
         console.log("Servicios:", contarServicios(c), "Niveles:", profundidad(c));
     }
 }
-module.exports = {catalogo, contarServicios, listarCatalogo, profundidad, catalogoAmpliado};
+module.exports = {catalogo, contarServicios, listarCatalogo, profundidad, catalogoAmpliado, buscarServicio, rutaDeServicio, sumaPrecios, precioPaquete, serviciosEnRango};
