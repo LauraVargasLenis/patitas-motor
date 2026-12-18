@@ -79,3 +79,30 @@ Traza manual:
 | Nala | 08:40 | 10:00 | 80 |
 
 Urgencias: (10+15+0)/3 = 8,33 min. Generales: (0+75+80+80)/4 = 58,75 min. El reporte coincide con la traza manual. Registrar y llamar cuestan O(1); la simulación O(n) tiempo y O(n) espacio. Prueba local con Node.js v22.16.0 y copia equivalente de Nodo y Cola: cinco aserciones correctas (orden, esperas, ambos promedios y entrada vacía). Ejecutar node pruebas/recepcion.js y node src/simulacion.js.
+
+## MiniReto 7 — Deshacer y rehacer: la pila
+
+Elegí nodos para que apilar y desapilar sean O(1) incluso sin redimensionar arreglos.
+El editor guarda acciones con aplicar y revertir, y la posición original de una eliminación.
+Una acción nueva sustituye la pila de rehacer por una vacía. Las acciones inválidas no modifican las pilas.
+
+```text
+Acción nueva → Deshacer (tope)    Rehacer = vacía
+Deshacer     → revertir          → Rehacer
+Rehacer      → aplicar           → Deshacer
+```
+
+Traza (tope a la izquierda; + agrega, - elimina):
+
+| Paso | Historial | Deshacer | Rehacer |
+|---|---|---|---|
+| agregar A | A | +A | vacío |
+| agregar B | A B | +B +A | vacío |
+| eliminar A | B | -A +B +A | vacío |
+| deshacer | A B | +B +A | -A |
+| deshacer | A | +A | +B -A |
+| rehacer | A B | +B +A | -A |
+| agregar C | A B C | +C +B +A | vacío |
+| rehacer | A B C | +C +B +A | vacío |
+
+Pila: apilar, desapilar, verTope, estaVacia y tamanio O(1). Editor: agregar O(1) promedio, eliminar y restaurar posición O(n) peor caso. Las pilas ocupan O(a) para a acciones. Se ejecutó node pruebas/editor.js y pasó la secuencia completa, la restauración intermedia y casos vacíos.
