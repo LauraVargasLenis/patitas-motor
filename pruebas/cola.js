@@ -1,0 +1,32 @@
+const Cola = require("../src/Cola");
+const assert = require("node:assert/strict");
+const cola = new Cola();
+const turnos = ["Lola","Toby","Mía","Max","Luna"].map((mascota,i) => ({mascota,tutor:"Tutor "+i,horaLlegada:480+i,motivo:"Consulta"}));
+assert.equal(cola.desencolar(),null);
+assert.equal(cola.verFrente(),null);
+for (const turno of turnos) cola.encolar(turno);
+assert.equal(cola.tamanio(),5);
+assert.equal(cola.verFrente(),turnos[0]);
+for (const turno of turnos) {
+    const atendido = cola.desencolar();
+    assert.equal(atendido,turno);
+    console.log("Atendido:",atendido.mascota);
+}
+assert.equal(cola.desencolar(),null);
+assert.equal(cola.frente,null);
+assert.equal(cola.final,null);
+assert.equal(cola.tamanio(),0);
+assert.equal(cola.estaVacia(),true);
+cola.encolar(turnos[0]);
+assert.equal(cola.frente,cola.final);
+assert.equal(cola.desencolar(),turnos[0]);
+console.log("OK: cola FIFO");
+console.time("Cola 100000");
+for(let i=0;i<100000;i++) cola.encolar(i);
+while(!cola.estaVacia()) cola.desencolar();
+console.timeEnd("Cola 100000");
+const arreglo=[];
+console.time("Arreglo 100000");
+for(let i=0;i<100000;i++) arreglo.push(i);
+while(arreglo.length) arreglo.shift();
+console.timeEnd("Arreglo 100000");

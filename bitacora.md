@@ -33,3 +33,26 @@ RegistroClinico (Map)
 
 Resultados esperados: Lola $275.000 (3), Toby $265.000 (3), Mía $280.000 (2). El reporte recorre cada historial; la búsqueda de vacunación también es O(n). Se agregaron aserciones de costos, cantidades, vacunas múltiples y mascota inexistente.
 
+## MiniReto 5 — La sala de espera
+
+Diseño FIFO: el primero en llegar es el primero en salir.
+
+```text
+Vacía: frente = final = null
+Encolar Lola: frente → Lola ← final
+Encolar Toby: frente → Lola → Toby ← final
+Encolar Mía: frente → Lola → Toby → Mía ← final
+Desencolar Lola: frente → Toby → Mía ← final
+Al retirar todos: frente = final = null
+```
+
+| Operación | Cola con nodos | Arreglo |
+|---|---|---|
+| Encolar | O(1) | push O(1) amortizado |
+| Desencolar | O(1) | shift O(n) |
+| Ver frente | O(1) | O(1) |
+| Está vacía | O(1) | O(1) |
+| Tamaño | O(1) | O(1) |
+
+La cola cambia referencias sin desplazar datos. El arreglo puede desplazar sus elementos al retirar el primero. La prueba imprime el orden de cinco turnos y mide ambos métodos con 100.000 inserciones y extracciones mediante console.time. Los tiempos dependen del entorno; no se registran cifras sin ejecutar la prueba.
+
